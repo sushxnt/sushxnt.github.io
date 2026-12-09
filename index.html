@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio | Sushant Khanal</title>
+<script>try{var th=localStorage.getItem("theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
 
@@ -16,6 +17,7 @@
   :root:not([data-theme="dark"]){--bg:#f2f6fc;--panel:#fff;--line:#cdd9ec;--text:#12203a;--muted:#4f6286;--accent:#1558c9;--warn:#1c6ea4;color-scheme:light}
 }
 :root[data-theme="dark"]{--bg:#060b16;--panel:#0c1425;--line:#1b2a47;--text:#d6e2f5;--muted:#8196b8;--accent:#4da3ff;--warn:#8fd0ff}
+:root[data-theme="light"]{--bg:#f2f6fc;--panel:#fff;--line:#cdd9ec;--text:#12203a;--muted:#4f6286;--accent:#1558c9;--warn:#1c6ea4;color-scheme:light}
 html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 ui-monospace,"JetBrains Mono","Fira Code",Menlo,Consolas,monospace}
@@ -23,8 +25,13 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:14px 24px}
-nav .brand{color:var(--accent);font-weight:700;margin-right:auto}
+nav .brand{color:var(--accent);font-weight:700;margin-right:auto;display:inline-flex;align-items:center;gap:10px}
+nav .brand img{width:32px;height:32px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--panel);position:relative;z-index:10;transition:transform .25s ease,box-shadow .25s ease;cursor:pointer}
+nav .brand img:hover{transform:scale(1.8);transform-origin:left center;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+@media (prefers-reduced-motion:reduce){nav .brand img{transition:none}}
 nav a{color:var(--muted);font-size:14px}
+.theme-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
 .wrap{max-width:960px;margin:0 auto;padding:0 24px}
 section{padding:72px 0;border-bottom:1px solid var(--line)}
 .hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:22px;border-bottom:1px solid var(--line)}
@@ -93,8 +100,9 @@ footer .accent{color:var(--accent)}
 </head>
 <body>
 <nav>
-  <span class="brand">sushant@portfolio</span>
+  <span class="brand"><img src="brand.jpg" alt="Sushant logo" width="32" height="32">Sushant Khanal</span>
   <a href="#about">./about</a><a href="#focus">./focus</a><a href="#case-studies">./case-studies</a><a href="#tools">./tools</a><a href="#certs">./certs</a><a href="#contact">./contact</a>
+  <button class="theme-btn" id="theme" type="button" aria-label="Switch between dark and light theme">&#9728; light</button>
 </nav>
 
 <header class="hero wrap">
@@ -184,7 +192,6 @@ footer .accent{color:var(--accent)}
     <button class="btn fill" id="copy" type="button">Copy email</button>
   </div>
   <div class="toast" id="toast" role="status"></div>
-
 </section>
 </main>
 
@@ -204,6 +211,11 @@ footer .accent{color:var(--accent)}
       },70);
     },400);
   }
+  var root=document.documentElement,tbtn=document.getElementById("theme");
+  function curTheme(){var a=root.getAttribute("data-theme");if(a)return a;return(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark"}
+  function setTheme(m){root.setAttribute("data-theme",m);tbtn.innerHTML=m==="light"?"&#9790; dark":"&#9728; light";try{localStorage.setItem("theme",m)}catch(e){}}
+  setTheme(curTheme());
+  tbtn.addEventListener("click",function(){setTheme(curTheme()==="light"?"dark":"light")});
   var t=document.getElementById("toast");
   document.getElementById("copy").addEventListener("click",function(){
     function done(ok){t.textContent=ok?"Email copied to clipboard":"Copy failed. Email: "+EMAIL;setTimeout(function(){t.textContent=""},2500)}
